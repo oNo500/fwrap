@@ -15,7 +15,7 @@
 ## 快速开始
 
 ```typescript
-import { createClient } from 'fetcher'
+import { createClient } from '@infra-x/fwrap'
 
 const client = createClient({
   prefixUrl: 'https://api.example.com',
@@ -146,7 +146,7 @@ Hook 允许在请求生命周期的不同阶段拦截和处理。通过声明式
 在创建客户端时配置 hooks：
 
 ```typescript
-import { createClient, RetrySignal } from 'fetcher'
+import { createClient, RetrySignal } from '@infra-x/fwrap'
 
 const client = createClient({
   prefixUrl: 'https://api.example.com',
@@ -230,7 +230,7 @@ const authClient = baseClient.extend({
 ### 基础用法
 
 ```typescript
-import { HTTPError, TimeoutError } from 'fetcher'
+import { HTTPError, TimeoutError } from '@infra-x/fwrap'
 
 const { data, error } = await client.get('/api/data')
 

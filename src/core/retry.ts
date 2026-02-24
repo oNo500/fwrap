@@ -7,7 +7,7 @@
  *
  * @example
  * ```typescript
- * import { createClient, RetrySignal } from 'fetcher'
+ * import { createClient, RetrySignal } from '@infra-x/fwrap'
  *
  * const client = createClient({
  *   onResponse: [(req, opts, res) => {
