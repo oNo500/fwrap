@@ -14,6 +14,10 @@
 
 ## 快速开始
 
+```bash
+pnpm add @infra-x/fwrap
+```
+
 ```typescript
 import { createClient } from '@infra-x/fwrap'
 
