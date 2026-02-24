@@ -89,6 +89,7 @@ storybook-static
 # ai
 .agent/*
 .agents/*
+.claude/*
 
 
 source/*

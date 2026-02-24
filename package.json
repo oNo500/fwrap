@@ -1,27 +1,33 @@
 {
-  "name": "@workspace/fetcher",
-  "version": "1.0.0",
+  "name": "@infra-x/fwrap",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Type-safe HTTP client with hooks support",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
   "exports": {
-    ".": {
-      "types": "./src/index.ts",
-      "import": "./src/index.ts"
-    }
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
   },
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "files": [
-    "src"
+    "dist"
   ],
   "scripts": {
-    "test": "vitest",
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
     "test:coverage": "vitest --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "keywords": [
     "http",
@@ -33,15 +39,19 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@infra-x/eslint-config": "^0.1.0",
     "@infra-x/typescript-config": "latest",
+    "@types/node": "^25.0.3",
     "@vitest/coverage-v8": "^4.0.18",
     "@vitest/ui": "^4.0.18",
+    "bumpp": "^10.3.2",
     "eslint": "^9.39.2",
+    "globals": "latest",
+    "jiti": "latest",
+    "prettier": "latest",
+    "tsdown": "^0.18.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18"
-  },
-  "dependencies": {
-    "@infra-x/eslint-config": "^0.1.0"
   }
 }
